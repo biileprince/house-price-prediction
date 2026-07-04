@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="House Price Prediction System">
+    <title>California House Price Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <div>
+                    <h1>House Price Predictor</h1>
+                    <p class="subtitle">California Housing Dataset - Kaggle</p>
+                </div>
+            </div>
+            <div class="badge">INF402 Project</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Prediction Form Card -->
+            <div class="card form-card" id="prediction-form-card">
+                <div class="card-header">
+                    <h2>Property Details</h2>
+                    <p>Enter the features of the house block to get an estimated median value.</p>
+                </div>
+
+                <form id="prediction-form" class="prediction-form">
+                    <div class="form-grid">
+                        <!-- Median Income -->
+                        <div class="form-group">
+                            <label for="median_income">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                Median Income ($10,000s)
+                            </label>
+                            <input type="number" id="median_income" name="median_income" min="0.5" max="15" step="0.1" value="4.5" required>
+                        </div>
+
+                        <!-- Housing Median Age -->
+                        <div class="form-group">
+                            <label for="housing_median_age">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                Housing Age (years)
+                            </label>
+                            <input type="number" id="housing_median_age" name="housing_median_age" min="1" max="52" step="1" value="30" required>
+                        </div>
+
+                        <!-- Total Rooms -->
+                        <div class="form-group">
+                            <label for="total_rooms">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                                Total Rooms
+                            </label>
+                            <input type="number" id="total_rooms" name="total_rooms" min="1" step="1" value="2000" required>
+                        </div>
+
+                        <!-- Total Bedrooms -->
+                        <div class="form-group">
+                            <label for="total_bedrooms">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
+                                Total Bedrooms
+                            </label>
+                            <input type="number" id="total_bedrooms" name="total_bedrooms" min="1" step="1" value="400" required>
+                        </div>
+
+                        <!-- Population -->
+                        <div class="form-group">
+                            <label for="population">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                Population
+                            </label>
+                            <input type="number" id="population" name="population" min="1" step="1" value="800" required>
+                        </div>
+
+                        <!-- Households -->
+                        <div class="form-group">
+                            <label for="households">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                Households
+                            </label>
+                            <input type="number" id="households" name="households" min="1" step="1" value="350" required>
+                        </div>
+
+                        <!-- Ocean Proximity -->
+                        <div class="form-group full-width">
+                            <label for="ocean_proximity">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                Ocean Proximity
+                            </label>
+                            <select id="ocean_proximity" name="ocean_proximity" required>
+                                <option value="<1H OCEAN">&lt;1H OCEAN</option>
+                                <option value="INLAND">INLAND</option>
+                                <option value="NEAR BAY" selected>NEAR BAY</option>
+                                <option value="NEAR OCEAN">NEAR OCEAN</option>
+                                <option value="ISLAND">ISLAND</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn" id="predict-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        Predict House Price
+                    </button>
+                </form>
+            </div>
+
+            <!-- Result Card -->
+            <div class="card result-card hidden" id="result-card">
+                <div class="result-header">
+                    <h2>Estimated Median Value</h2>
+                </div>
+
+                <div class="price-display">
+                    <span class="price-value" id="price-value">$0.00</span>
+                </div>
+
+                <div class="result-details" id="result-details">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <button class="reset-btn" id="reset-btn" type="button">Make Another Prediction</button>
+            </div>
+
+            <!-- Error Card -->
+            <div class="card error-card hidden" id="error-card">
+                <h3>Prediction Error</h3>
+                <p id="error-message">Something went wrong. Please try again.</p>
+                <button class="reset-btn" id="error-reset-btn" type="button">Try Again</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const form = document.getElementById('prediction-form');
+        const formCard = document.getElementById('prediction-form-card');
+        const resultCard = document.getElementById('result-card');
+        const errorCard = document.getElementById('error-card');
+        const predictBtn = document.getElementById('predict-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const errorResetBtn = document.getElementById('error-reset-btn');
+        const priceValue = document.getElementById('price-value');
+        const resultDetails = document.getElementById('result-details');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            predictBtn.innerHTML = 'Processing...';
+            predictBtn.classList.add('loading');
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    showResult(data);
+                } else {
+                    showError(data.errors.join(', '));
+                }
+            } catch (error) {
+                showError('Network error.');
+            } finally {
+                predictBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> Predict House Price';
+                predictBtn.classList.remove('loading');
+            }
+        });
+
+        function showResult(data) {
+            formCard.classList.add('hidden');
+            errorCard.classList.add('hidden');
+            resultCard.classList.remove('hidden');
+
+            priceValue.textContent = data.predicted_price;
+
+            const inputs = data.inputs;
+            resultDetails.innerHTML = `
+                <div class="detail-item"><span>Income</span> <strong>$${(inputs.median_income * 10000).toLocaleString()}</strong></div>
+                <div class="detail-item"><span>Age</span> <strong>${inputs.housing_median_age} yrs</strong></div>
+                <div class="detail-item"><span>Rooms</span> <strong>${inputs.total_rooms.toLocaleString()}</strong></div>
+                <div class="detail-item"><span>Bedrooms</span> <strong>${inputs.total_bedrooms.toLocaleString()}</strong></div>
+                <div class="detail-item"><span>Population</span> <strong>${inputs.population.toLocaleString()}</strong></div>
+                <div class="detail-item"><span>Households</span> <strong>${inputs.households.toLocaleString()}</strong></div>
+                <div class="detail-item full-width"><span>Ocean Proximity</span> <strong>${inputs.ocean_proximity}</strong></div>
+            `;
+        }
+
+        function showError(message) {
+            formCard.classList.add('hidden');
+            resultCard.classList.add('hidden');
+            errorCard.classList.remove('hidden');
+            document.getElementById('error-message').textContent = message;
+        }
+
+        function resetForm() {
+            resultCard.classList.add('hidden');
+            errorCard.classList.add('hidden');
+            formCard.classList.remove('hidden');
+        }
+
+        resetBtn.addEventListener('click', resetForm);
+        errorResetBtn.addEventListener('click', resetForm);
+    </script>
+</body>
+</html>
